@@ -775,7 +775,9 @@ nav a:hover{opacity:1;background:rgba(241,236,228,.08)}
 .events b{font-size:17px}.events span{grid-column:2;font-size:14px;opacity:.75}
 .chip{grid-row:span 2;font-size:13px;font-weight:800;padding:6px 10px;border-radius:999px;white-space:nowrap}
 .chip.soon{background:var(--ivory);color:var(--char)}.chip.on{background:var(--peach);color:var(--char)}.chip.done{border:1px solid var(--slate);color:var(--beige)}
-.events li.past{opacity:.6}.events li.open{position:relative;background:rgba(214,145,107,.22);outline:1.5px solid var(--peach)}.events li.open:hover{background:rgba(214,145,107,.35)}
+/* 종료된 과정: 아래로 갈수록 서서히 사라짐 */
+.events li.past{opacity:.6}.events li.past+li.past{opacity:.42}.events li.past+li.past+li.past{opacity:.28}.events li.past+li.past+li.past+li.past{opacity:.18}.events li.past:last-child{-webkit-mask-image:linear-gradient(#000 15%,transparent);mask-image:linear-gradient(#000 15%,transparent)}
+.events li.open{position:relative;background:rgba(214,145,107,.22);outline:1.5px solid var(--peach)}.events li.open:hover{background:rgba(214,145,107,.35)}
 .cal{padding:22px;border-radius:18px;background:var(--ivory);color:var(--char)}
 .cal h3{margin:0 0 12px;font-size:18px}
 .cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:14px}
