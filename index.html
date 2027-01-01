@@ -782,6 +782,8 @@ nav a:hover{opacity:1;background:rgba(241,236,228,.08)}
 .cal .g .h{font-weight:800;opacity:.6;padding:4px 0}
 .cal .g .d{padding:8px 0;border-radius:8px}
 .cal .g .on{background:var(--navy);color:var(--ivory);font-weight:800}.cal .g .off{background:var(--peach);color:var(--char);font-weight:800}.cal .key{display:flex;gap:14px;margin-top:12px;font-size:13px}.cal .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cal .g .conf{background:var(--coral);color:#fff;font-weight:800}.cal .g .copen{box-shadow:inset 0 0 0 2px var(--coral);color:#8f3f36;font-weight:800}
+.cal .notes{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(23,23,23,.15);display:grid;gap:6px;font-size:14px}.cal .notes:empty{display:none}.cal .notes li{display:flex;gap:10px;align-items:center}.cal .notes i{flex:none;width:12px;height:12px;border-radius:3px}.cal .notes i.conf{background:var(--coral)}.cal .notes i.copen{box-shadow:inset 0 0 0 2px var(--coral)}
 .cal .g .today{outline:2px solid var(--peach)}
 .cal small{display:block;margin-top:12px;font-size:13px;opacity:.7}
 .schedule .btn{margin-top:20px}
@@ -802,7 +804,7 @@ nav a:hover{opacity:1;background:rgba(241,236,228,.08)}
     <div class="cal">
       <h3 id="calTitle"></h3>
       <div class="g" id="calGrid"></div>
-      <div class="key"><span><i style="background:var(--navy)"></i>정규 3기 온라인</span><span><i style="background:var(--peach)"></i>오프라인 강의</span></div><small>정확한 일정은 공지를 확인해 주세요.</small>
+      <div class="key"><span><i style="background:var(--navy)"></i>정규 3기 온라인</span><span><i style="background:var(--peach)"></i>오프라인 강의</span></div><ul class="notes" id="calNotes"></ul><small>정확한 일정은 공지를 확인해 주세요.</small>
     </div>
   </div>
   <a class="btn fill" href="https://www.instagram.com/moa_busan/">모집 알림 받으러 가기</a>
@@ -874,11 +876,18 @@ footer{font-size:13px;opacity:.55;padding-top:24px;border-top:1px solid rgba(241
   const key = `${y}-${m+1}`;
   const on = {"2026-12":[10,17,29,30],"2027-1":[7]}[key] || thursdays.slice(1, 4);
   const offline = {"2026-12":[12],"2027-1":[9]}[key] || [];
+  // 달력에 따로 표시할 행사: d 날짜 / c 모양(conf 행사일, copen 신청 오픈) / t 설명
+  const special = {"2027-1":[
+    {d:10,c:'copen',t:'1.10 (일) 모아 컨퍼런스 신청 오픈'},
+    {d:24,c:'conf',t:'1.24 (일) 모아 컨퍼런스 (온라인)'}
+  ]}[key] || [];
+  document.getElementById('calNotes').innerHTML = special.map(x => `<li><i class="${x.c}"></i>${x.t}</li>`).join('');
   document.getElementById('calTitle').textContent = `${y}년 ${m + 1}월`;
   let html = '일월화수목금토'.split('').map(w => `<div class="h">${w}</div>`).join('');
   html += '<div></div>'.repeat(first);
   for (let d = 1; d <= days; d++) {
-    const cls = ['d', offline.includes(d) ? 'off' : on.includes(d) ? 'on' : '', d === now.getDate() ? 'today' : ''].join(' ');
+    const sp = special.find(x => x.d === d);
+    const cls = ['d', sp ? sp.c : offline.includes(d) ? 'off' : on.includes(d) ? 'on' : '', d === now.getDate() ? 'today' : ''].join(' ');
     html += `<div class="${cls}">${d}</div>`;
   }
   document.getElementById('calGrid').innerHTML = html;
